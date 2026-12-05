@@ -3,7 +3,7 @@ local types = require('openmw.types')
 
 
 
-local function checkIfCustomEffectInSpell(PassedTable)
+local function checkIfCustomEffectInSpell(PassedTable,funcTablePassed)
     local SelectedSpell = types.Actor.getSelectedSpell(self)
     for key,eff in pairs(SelectedSpell.effects) do
         if PassedTable.CustomEffects[SelectedSpell.effects[key].id] then
@@ -18,8 +18,8 @@ local function checkIfCustomEffectInSpell(PassedTable)
 end
 
 
-local function GetCustomEffectSchoolInSpell(PassedTable)
-    PassedTable['CustomEffectSchool'] = PassedTable.CustomEffectSchools[checkIfCustomEffectInSpell(PassedTable).CustomEffectID]
+local function GetCustomEffectSchoolInSpell(PassedTable,funcTablePassed)
+    PassedTable['CustomEffectSchool'] = PassedTable.CustomEffectSchools[checkIfCustomEffectInSpell(PassedTable,funcTablePassed).CustomEffectID]
     return PassedTable
 end
 

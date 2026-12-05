@@ -32,7 +32,7 @@ local util = require('openmw.util')
 
 
 
-local function MoveProjectileForwardFunction(PassedTable)
+local function MoveProjectileForwardFunction(PassedTable,funcTablePassed)
     -- this is for safety
     if self:isValid() == false then return {} end
 
@@ -51,7 +51,7 @@ end
 
 
 
-local function hitDetectFunction(PassedTable)
+local function hitDetectFunction(PassedTable,funcTablePassed)
 
 
     local function hitDetectAsync(targets)
@@ -60,7 +60,6 @@ local function hitDetectFunction(PassedTable)
         if targets.hit then
             
             PassedTable.HitDetectedSwitch = true
-            -- self:sendEvent('HitDetectFunc', projectileDataTable)
             
         end
         return PassedTable
@@ -90,7 +89,7 @@ end
 -- This is the callback for hit detection, we're using this because we have to use the async version of cast rendering ray.
 -- We'd have to use onFrame for normal cast rendering ray, and onFrame broke the whole script
 --=============================================================================================================================================
-local function AreaHitDetectFunction(PassedTable)
+local function AreaHitDetectFunction(PassedTable,funcTablePassed)
     if self:isValid() == false then return {} end
     if not PassedTable.HitDetectedSwitch then return PassedTable end
     if PassedTable.AreaHitDetectFired then return PassedTable end
@@ -137,7 +136,7 @@ local function AreaHitDetectFunction(PassedTable)
 end
 
 
-local function EarlyRemovalFunction(PassedTable)
+local function EarlyRemovalFunction(PassedTable,funcTablePassed)
     if self:isValid() == false then return {} end
     if PassedTable.EarlyRemovalTriggered then
 	    PassedTable.timer = 4
@@ -146,7 +145,7 @@ local function EarlyRemovalFunction(PassedTable)
 end
 
 
-local function RemovalFunction(PassedTable)
+local function RemovalFunction(PassedTable,funcTablePassed)
         
     --Sends the event to remove the object if it's been around too long, and makes sure the movement logic doesn't try to run after removal
     if PassedTable.timer > PassedTable.maxTime or PassedTable.DirectionPassed == nil then

@@ -1,0 +1,10 @@
+#IndexPosition:1#ScriptType:PlayerLogicScript#ScriptPath:scripts.Require.RaySpecificFunctions#FunctionName:RayAnimationCheck#Node:Node#                                 
+#IndexPosition:1#ScriptType:PlayerLogicScript#ScriptPath:scripts.Require.BasicSpellFunctions#FunctionName:checkMagickaFunc#Node:Node#Nest:RayAnimationCheckNode#
+#IndexPosition:1#ScriptType:PlayerLogicScript#ScriptPath:scripts.Require.BasicSpellFunctions#FunctionName:TakeMagickaFromPlayerLocal#Nest:checkMagickaFuncNode#
+#IndexPosition:2#ScriptType:PlayerLogicScript#ScriptPath:scripts.Require.CustomEffectFunctions#FunctionName:GetCustomEffectSchoolInSpell#Nest:checkMagickaFuncNode#
+#IndexPosition:3#ScriptType:PlayerLogicScript#ScriptPath:scripts.Require.BasicSpellFunctions#FunctionName:SpellCastSkillGain#Nest:checkMagickaFuncNode#
+#IndexPosition:4#ScriptType:PlayerLogicScript#ScriptPath:scripts.Require.BasicSpellFunctions#FunctionName:playParticleAnimation#Nest:checkMagickaFuncNode#
+#IndexPosition:5#ScriptType:PlayerLogicScript#ScriptPath:scripts.Require.BasicSpellFunctions#FunctionName:playSpellSound#Nest:checkMagickaFuncNode#
+#IndexPosition:6#ScriptType:PlayerLogicScript#ScriptPath:scripts.Require.BasicSpellFunctions#FunctionName:getPlayerDirection#Nest:checkMagickaFuncNode#
+#IndexPosition:7#ScriptType:PlayerLogicScript#ScriptPath:scripts.Require.BasicSpellFunctions#FunctionName:SendGlobalEventToSpawnProjectile#Nest:checkMagickaFuncNode#
+#IndexPosition:2#ScriptType:PlayerLogicScript#ScriptPath:scripts.Require.RaySpecificFunctions#FunctionName:RayFireTheEventBasedOnFireRate#

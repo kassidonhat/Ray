@@ -1,0 +1,5 @@
+#IndexPosition:1#ScriptType:ProjectileObject#ScriptPath:scripts.Require.BasicProjectileFunctions#FunctionName:MoveProjectileForwardFunction#
+#IndexPosition:2#ScriptType:ProjectileObject#ScriptPath:scripts.Require.BasicProjectileFunctions#FunctionName:hitDetectFunction#
+#IndexPosition:3#ScriptType:ProjectileObject#ScriptPath:scripts.Require.BasicProjectileFunctions#FunctionName:AreaHitDetectFunction#
+#IndexPosition:4#ScriptType:ProjectileObject#ScriptPath:scripts.Require.BasicProjectileFunctions#FunctionName:EarlyRemovalFunction#
+#IndexPosition:5#ScriptType:ProjectileObject#ScriptPath:scripts.Require.BasicProjectileFunctions#FunctionName:RemovalFunction#

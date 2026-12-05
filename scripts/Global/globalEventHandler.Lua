@@ -15,14 +15,14 @@ local FuncTable = {}
 
 
 local function GlobalEventBulider(passedTable)
+    if not passedTable then return end
+
     FuncTable = RequireBuilder.RequireBuilder(passedTable.EventScript,passedTable)
     passedTable["EventScript"] = nil
 
+    RequireBuilder.CallOrParse(FuncTable,passedTable,FuncTable)
 
-    for k, v in pairs(FuncTable) do
-        passedTable=v(passedTable)
-    end
-
+ 
 end
 
 

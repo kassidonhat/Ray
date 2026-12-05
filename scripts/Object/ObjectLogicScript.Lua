@@ -16,7 +16,7 @@ local RequireBuilder = require('scripts.Require.RequireBuilder')
 --=============================================================================================================================================
 local timer = 0
 local FuncTable = {}
-local projectileDataTable = {}
+local passedTable = {}
 
 
 
@@ -35,10 +35,10 @@ return{
 		--====================================
 
 		onInit = function(data)
-			projectileDataTable = data
-			projectileDataTable["ProjectileObject"] = self
+			passedTable = data
+			passedTable["ProjectileObject"] = self
 
-			FuncTable = RequireBuilder.RequireBuilder("ProjectileObject",projectileDataTable)
+			FuncTable = RequireBuilder.RequireBuilder("ProjectileObject",passedTable)
 
 		end,
 			
@@ -49,12 +49,17 @@ return{
 		--====================================
 
 		onUpdate = function(dt)
+			if not passedTable then return end
+			
 			--ticks the timer forward
 			timer=timer+dt
-			projectileDataTable["timer"] = timer
-            for k, v in pairs(FuncTable) do
-                projectileDataTable=v(projectileDataTable)
-			end
+			passedTable["timer"] = timer
+
+			RequireBuilder.CallOrParse(FuncTable,passedTable,FuncTable)
+
+            -- for k, v in pairs(FuncTable) do
+            --     projectileDataTable=v(projectileDataTable)
+			-- end
 	
 		end
 	}

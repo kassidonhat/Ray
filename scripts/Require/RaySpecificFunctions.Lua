@@ -5,6 +5,7 @@ local types = require('openmw.types')
 local self = require('openmw.self')
 local storage = require('openmw.storage')
 local async = require('openmw.async')
+local RequireBuilder = require('scripts.Require.RequireBuilder')
 
 
 
@@ -54,26 +55,26 @@ settings:subscribe(async:callback(updateAnimationReleaseTiming))
 --====================================================================================================
 --this checks if the spell start firing
 --====================================================================================================
-local function RayAnimationCheck(passedTable)
+local function RayAnimationCheck(passedTable,funcTablePassed)
 
-    local function continueCheckDependency()
-        if passedTable.ContinueCheck == false then 
-            passedTable["BreakCheck"] = true
-        return passedTable end
-    end
+    -- This is so the requireBuilder can nest the functions in the right nest table
+    if passedTable == "Node" then return "RayAnimationCheckNode" end
+        
 
-    if passedTable == "DependencyInjection" then return continueCheckDependency,"continueCheckDependency" end
-    
-
-    passedTable["ContinueCheck"] = false
+    -- We check if the animation is playing
     local castState = anim.getCompletion(self, 'raycast')
     if castState == nil then
         castState = 0
     end
 
+
+    -- then we check if the animation is far enough along to let the rest of the spell logic run
     if castState ~= 0 or anim.isPlaying(self, 'raycastloop') then
-        if castState > passedTable.AnimationReleaseT or anim.isPlaying(self, 'raycastloop') then
-            passedTable["ContinueCheck"] = true  
+        if castState > passedTable.AnimationReleaseT or anim.isPlaying(self, 'raycastloop') then    
+            
+            --here's were we access that nest table we sent the nodeID out for earlier
+            RequireBuilder.CallOrParse(funcTablePassed["RayAnimationCheckNode"],passedTable,funcTablePassed)
+
         end
     end
 
@@ -85,10 +86,10 @@ end
 --====================================================================================================
 --this checks if the spell firing event needs to be sent again
 --====================================================================================================
-local function RayFireTheEventBasedOnFireRate(passedTable) 
+local function RayFireTheEventBasedOnFireRate(passedTable,funcTablePassed) 
 
     local function EventFire(passedTable)
-        passedTable["EventScript"] = 'PlayerLogicScript'
+        passedTable["EventScript"] = 'PlayerLogic'
         self:sendEvent('PlayerEventBulider', passedTable)
     end
     local EventFireAsync = async:registerTimerCallback('EventFire', EventFire)
@@ -109,7 +110,7 @@ end
 --====================================================================================================
 --this handles the spell Parsing
 --====================================================================================================
-local function RaySpellParse(passedTable)
+local function RaySpellParse(passedTable,funcTablePassed)
 
 
 	
@@ -149,18 +150,25 @@ local function RaySpellParse(passedTable)
             passedTable.Cost_SCALE = Cost_SCALE
             passedTable.FIRE_RATE = FIRE_RATE
 
+            -- script building instructions    
+            passedTable["#PlayerLogic#"]="scripts/BuildScripts/PlayerLogic.txt"
+            passedTable["#ProjectileObject#"]="scripts/BuildScripts/ProjectileObject.txt"
+            passedTable["#GlobalSpawnProjectile#"]="scripts/BuildScripts/GlobalSpawnProjectile.txt"
+            passedTable["#GlobalMoveProjectile#"]="scripts/BuildScripts/GlobalMoveProjectile.txt"
+            passedTable["#GlobalRemoveProjectile#"]="scripts/BuildScripts/GlobalRemoveProjectile.txt"
 
+            --[[
             -- script building instructions
-            passedTable["#IndexPosition:1#ScriptType:PlayerLogicScript#ScriptPath:scripts.Require.RaySpecificFunctions#FunctionName:RayAnimationCheck#DependencyInjection#"] = "RayAnimationCheck"
-            passedTable["#IndexPosition:2#ScriptType:PlayerLogicScript#ScriptPath:scripts.Require.BasicSpellFunctions#FunctionName:checkMagickaFunc#Dependencies:continueCheckDependency-1,Main-2#"] = "checkMagickaFunc"
-            passedTable["#IndexPosition:3#ScriptType:PlayerLogicScript#ScriptPath:scripts.Require.BasicSpellFunctions#FunctionName:TakeMagickaFromPlayerLocal#Dependencies:continueCheckDependency-1,Main-2#"] = "TakeMagickaFromPlayerLocal"
-            passedTable["#IndexPosition:4#ScriptType:PlayerLogicScript#ScriptPath:scripts.Require.CustomEffectFunctions#FunctionName:GetCustomEffectSchoolInSpell#Dependencies:continueCheckDependency-1,Main-2#"] = "GetCustomEffectSchoolInSpell"
-            passedTable["#IndexPosition:5#ScriptType:PlayerLogicScript#ScriptPath:scripts.Require.BasicSpellFunctions#FunctionName:SpellCastSkillGain#Dependencies:continueCheckDependency-1,Main-2#"] = "SpellCastSkillGain"
-            passedTable["#IndexPosition:6#ScriptType:PlayerLogicScript#ScriptPath:scripts.Require.BasicSpellFunctions#FunctionName:playParticleAnimation#Dependencies:continueCheckDependency-1,Main-2#"] = "playParticleAnimation"
-            passedTable["#IndexPosition:7#ScriptType:PlayerLogicScript#ScriptPath:scripts.Require.BasicSpellFunctions#FunctionName:playSpellSound#Dependencies:continueCheckDependency-1,Main-2#"] = "playSpellSound"
-            passedTable["#IndexPosition:8#ScriptType:PlayerLogicScript#ScriptPath:scripts.Require.BasicSpellFunctions#FunctionName:getPlayerDirection#Dependencies:continueCheckDependency-1,Main-2#"] = "getPlayerDirection"
-            passedTable["#IndexPosition:9#ScriptType:PlayerLogicScript#ScriptPath:scripts.Require.BasicSpellFunctions#FunctionName:SendGlobalEventToSpawnProjectile#Dependencies:continueCheckDependency-1,Main-2#"] = "SendGlobalEventToSpawnProjectile"
-            passedTable["#IndexPosition:10#ScriptType:PlayerLogicScript#ScriptPath:scripts.Require.RaySpecificFunctions#FunctionName:RayFireTheEventBasedOnFireRate#"] = "RayFireTheEventBasedOnFireRate"
+            passedTable["#IndexPosition:1#ScriptType:PlayerLogic#ScriptPath:scripts.Require.RaySpecificFunctions#FunctionName:RayAnimationCheck#DependencyInjection#"] = "RayAnimationCheck"
+            passedTable["#IndexPosition:2#ScriptType:PlayerLogic#ScriptPath:scripts.Require.BasicSpellFunctions#FunctionName:checkMagickaFunc#Dependencies:continueCheckDependency-1,Main-2#"] = "checkMagickaFunc"
+            passedTable["#IndexPosition:3#ScriptType:PlayerLogic#ScriptPath:scripts.Require.BasicSpellFunctions#FunctionName:TakeMagickaFromPlayerLocal#Dependencies:continueCheckDependency-1,Main-2#"] = "TakeMagickaFromPlayerLocal"
+            passedTable["#IndexPosition:4#ScriptType:PlayerLogic#ScriptPath:scripts.Require.CustomEffectFunctions#FunctionName:GetCustomEffectSchoolInSpell#Dependencies:continueCheckDependency-1,Main-2#"] = "GetCustomEffectSchoolInSpell"
+            passedTable["#IndexPosition:5#ScriptType:PlayerLogic#ScriptPath:scripts.Require.BasicSpellFunctions#FunctionName:SpellCastSkillGain#Dependencies:continueCheckDependency-1,Main-2#"] = "SpellCastSkillGain"
+            passedTable["#IndexPosition:6#ScriptType:PlayerLogic#ScriptPath:scripts.Require.BasicSpellFunctions#FunctionName:playParticleAnimation#Dependencies:continueCheckDependency-1,Main-2#"] = "playParticleAnimation"
+            passedTable["#IndexPosition:7#ScriptType:PlayerLogic#ScriptPath:scripts.Require.BasicSpellFunctions#FunctionName:playSpellSound#Dependencies:continueCheckDependency-1,Main-2#"] = "playSpellSound"
+            passedTable["#IndexPosition:8#ScriptType:PlayerLogic#ScriptPath:scripts.Require.BasicSpellFunctions#FunctionName:getPlayerDirection#Dependencies:continueCheckDependency-1,Main-2#"] = "getPlayerDirection"
+            passedTable["#IndexPosition:9#ScriptType:PlayerLogic#ScriptPath:scripts.Require.BasicSpellFunctions#FunctionName:SendGlobalEventToSpawnProjectile#Dependencies:continueCheckDependency-1,Main-2#"] = "SendGlobalEventToSpawnProjectile"
+            passedTable["#IndexPosition:10#ScriptType:PlayerLogic#ScriptPath:scripts.Require.RaySpecificFunctions#FunctionName:RayFireTheEventBasedOnFireRate#"] = "RayFireTheEventBasedOnFireRate"
             
 
             passedTable["#IndexPosition:1#ScriptType:ProjectileObject#ScriptPath:scripts.Require.BasicProjectileFunctions#FunctionName:MoveProjectileForwardFunction#"] = "MoveProjectileForwardFunction"
@@ -174,7 +182,7 @@ local function RaySpellParse(passedTable)
             passedTable["#IndexPosition:1#ScriptType:GlobalMoveProjectile#ScriptPath:scripts.Require.GlobalProjectileFunctions#FunctionName:MoveProjectile#"] = "MoveProjectile"
             
             passedTable["#IndexPosition:1#ScriptType:GlobalRemoveProjectile#ScriptPath:scripts.Require.GlobalProjectileFunctions#FunctionName:RemoveProjectile#"] = "RemoveProjectile"
-
+            ]]
 
 			-- We only grab the first one even though technically you could have two different ray effects.
 			FirstPassCheck = 1

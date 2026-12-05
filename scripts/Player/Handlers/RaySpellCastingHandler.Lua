@@ -61,7 +61,7 @@ I.AnimationController.addTextKeyHandler('spellcast', function(groupname, key)
 
 		
 		-- sends the event to the player logic script to handle the spell logic
-		passedTable["EventScript"] ='PlayerLogicScript'
+		passedTable["EventScript"] ='PlayerLogic'
 		self:sendEvent('PlayerEventBulider', passedTable)
 	
 	end

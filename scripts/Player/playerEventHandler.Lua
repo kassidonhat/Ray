@@ -13,18 +13,17 @@ local RequireBuilder = require('scripts.Require.RequireBuilder')
 --=============================================================================================================================================
 -- Variables
 --=============================================================================================================================================
-local FuncTable = {}
 
 
 
 
 
 local function PlayerEventBulider(passedTable)
-    FuncTable = RequireBuilder.RequireBuilder(passedTable.EventScript,passedTable)
+    local FuncTable = RequireBuilder.RequireBuilder(passedTable.EventScript,passedTable)
     passedTable["EventScript"] = nil
 
     
-    RequireBuilder.CallOrParse(FuncTable,passedTable)
+    RequireBuilder.CallOrParse(FuncTable,passedTable,FuncTable)
 
 
 end

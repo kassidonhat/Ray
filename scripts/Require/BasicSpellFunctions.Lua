@@ -4,13 +4,14 @@ local core = require('openmw.core')
 local self = require('openmw.self')
 local util = require('openmw.util')
 local camera = require('openmw.camera')
+local RequireBuilder = require('scripts.Require.RequireBuilder')
 
 
 
 --========================================================================================================================================================================================================
 --this handles the skill gain for custom spells
 --========================================================================================================================================================================================================
-local function SpellCastSkillGain(passedTable)
+local function SpellCastSkillGain(passedTable,funcTablePassed)
 
     -- if passedTable.ContinueCheck ~= true then return passedTable end
 
@@ -24,7 +25,7 @@ end
 --========================================================================================================================================================================================================
 --this sends a global event to spawn the projectile
 --========================================================================================================================================================================================================
-local function SendGlobalEventToSpawnProjectile(passedTable)
+local function SendGlobalEventToSpawnProjectile(passedTable,funcTablePassed)
     -- if passedTable.ContinueCheck == false then return passedTable end
 
 	passedTable["EventScript"] ='GlobalSpawnProjectile'
@@ -40,7 +41,7 @@ end
 --========================================================================================================================================================================================================
 --this handles the spell particles around the player for cutom spells
 --========================================================================================================================================================================================================
-local function playParticleAnimation(passedTable)
+local function playParticleAnimation(passedTable,funcTablePassed)
 
     -- if passedTable.ContinueCheck == false then return passedTable end
 
@@ -65,7 +66,7 @@ end
 --========================================================================================================================================================================================================
 --this handles the sound
 --========================================================================================================================================================================================================
-local function playSpellSound(passedTable)
+local function playSpellSound(passedTable,funcTablePassed)
 
     -- if passedTable.ContinueCheck == false then return passedTable end
 
@@ -104,9 +105,7 @@ end
 --========================================================================================================================================================================================================
 --  This Handles the magicka cost for custom spells
 --========================================================================================================================================================================================================
-local function TakeMagickaFromPlayerLocal(passedTable)
-    -- if passedTable.ContinueCheck == false then return passedTable end
-
+local function TakeMagickaFromPlayerLocal(passedTable,funcTablePassed)
 	local CostScalelocal = 1
     if passedTable.Cost_SCALE ~= nil then CostScalelocal = passedTable.Cost_SCALE end
     if passedTable.sparemagicka == nil then passedTable.sparemagicka = 0 end
@@ -153,9 +152,8 @@ end
 --this handles the direction the player is facing, and returns a vector3 of that direction
 --========================================================================================================================================================================================================
 
-local function getPlayerDirection(passedTable) 
+local function getPlayerDirection(passedTable,funcTablePassed) 
 
-    -- if passedTable.ContinueCheck == false then return passedTable end
 
     local directionOfCamera = camera.viewportToWorldVector(util.vector2(0.5,0.5))
     local StartingPositionAdjustmet = directionOfCamera*40
@@ -178,26 +176,18 @@ end
 --========================================================================================================================================================================================================
 
 
-local function checkMagickaFunc(passedTable)
+local function checkMagickaFunc(passedTable,funcTablePassed)
 
-    local function continueCheckDependency()
-        if passedTable.ContinueCheck == false then 
-            passedTable["BreakCheck"] = true
-        return passedTable end
-    end
+    if passedTable == "Node" then return "checkMagickaFuncNode" end
 
-    if passedTable == "DependencyInjection" then return continueCheckDependency,"continueCheckDependency" end
-
-    
     -- Check magicka
     local magickaCost = (passedTable.cost or 1) * passedTable.Cost_SCALE
-    if types.Actor.stats.dynamic.magicka(self).current < magickaCost then 
-        passedTable.ContinueCheck = false
-        return passedTable 
+    if types.Actor.stats.dynamic.magicka(self).current >= magickaCost then 
+        -- Player has enough magicka, continue with spell casting
+        RequireBuilder.CallOrParse(funcTablePassed["checkMagickaFuncNode"],passedTable,funcTablePassed)
     end
 
-    passedTable.ContinueCheck = true
-    return passedTable  
+    
 end
 
 

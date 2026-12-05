@@ -1,4 +1,5 @@
 local StringParseLib = require('scripts.Require.StringParseFunctions')
+local vfs = require('openmw.vfs')
 
 
 
@@ -15,40 +16,28 @@ end
 
 
 
-local function createDependencyTable(Passed)
+local function GrabNodeIDs(Passed)
 
-    local DependencyTable = {}
+    local NodeIDs = {}
     for k,v in pairs(Passed) do
-        -- if(string.find(k,scriptType.."#") and string.find(k,"#DependencyInjection#"))then
-        if v["DependencyInjection"]then
+        if v["Node"]then
              
             -- local reqTable = grabTableFromFile(k)
             local reqTable = require(v["ScriptPath"])
 
             -- pass the function the string "DependencyInjection"
             -- the functions that have injectables will read this and return said injectables
-            local DependencyFunc,DependencyName = reqTable[v["FunctionName"]]("DependencyInjection")
+            local NodeID = reqTable[v["FunctionName"]]("Node")
 
             -- store the injectable with it's name
-            DependencyTable[DependencyName]=DependencyFunc
+            NodeIDs[NodeID]={}
         end
 
     end
 
-    return DependencyTable
+    return NodeIDs
 end
 
-
-local function DependencyInjectionFunc(OriginalFunc,StringPassed,DependencyTable)
-
-    local wholeListString = StringParseLib.GrabDataFromString(StringPassed,"#Dependencies:[%w-,]+#","#Dependencies:","#")
-    -- local FunctionOrder = StringParseLib.GrabListFromString(wholeListString,"[%w-]+",",")
-    
-    -- for i,v in pairs(FunctionOrder) do
-    --     print(v)
-    -- end
-    
-end
 
 
 local function ParseStringIntoInstructionTable(PassedString)
@@ -66,15 +55,27 @@ end
 
 
 
+--========================================================================================================================================================================================================
+
+--========================================================================================================================================================================================================
 local function filterPassedTableToUsedScriptType(scriptType,Passed)
     local AssemblyInstructions = {}
     
     for k,v in pairs(Passed) do
-        -- checks if the table value is part of the function list we are currently constructing
-        if(string.find(k,scriptType.."#"))then 
-            -- send the string to get parsed into a table
-            AssemblyInstructions[k] = ParseStringIntoInstructionTable(k)
+
+        -- checks if the table value is the instruction set we're looking for
+        if(string.find(k,"#"..scriptType.."#"))then 
+
+            -- go to the file path and read each line to a string
+            for k2,v2 in vfs.lines(v) do
+        
+                -- send the string to get parsed into a table
+                AssemblyInstructions[k2] = ParseStringIntoInstructionTable(k2)
+
+            end
+
         end
+
     end
 
     return AssemblyInstructions
@@ -84,7 +85,10 @@ end
 
 
 
-
+--========================================================================================================================================================================================================
+--This function builds a table of functions that will be iterated through by the CallOrParse function.
+--The table basically acts as a dynamically built script
+--========================================================================================================================================================================================================
 function RequireBuilderFunc(scriptType,Passed)
 
     local AssemblyInstructions = filterPassedTableToUsedScriptType(scriptType,Passed)
@@ -92,27 +96,46 @@ function RequireBuilderFunc(scriptType,Passed)
 
 
     local FuncTable = {}
-    -- local DependencyTable = createDependencyTable(scriptType,Passed)
-    local DependencyTable = createDependencyTable(AssemblyInstructions)
+
+    -- grab the node ids from the assembly instructions, this is for injectable functions
+    local Nests = GrabNodeIDs(AssemblyInstructions)
 
 
     for k,v in pairs(AssemblyInstructions) do
 
-
-        -- we get the table that has the function, 
-        local reqTable = require(v["ScriptPath"])
+        -- if the current instruction is for a top level function, we add it to the FuncTable
+        if not v["Nest"] then
+            
         
-        --check if the function needs dependency injection
-        -- if(string.find(k,"#Dependencies:"))then reqTable[v] = end
-        -- if(string.find(k,"#Dependencies:"))then 
-        --     DependencyInjectionFunc(reqTable[v],k,DependencyTable)
-        -- end
+            -- we get the table that has the function, 
+            local reqTable = require(v["ScriptPath"])
 
-        -- pull the function we want, 
-        -- and add it to the table
-        FuncTable[tonumber(v["IndexPosition"])] = reqTable[v["FunctionName"]]
-        
+            
+
+
+            -- pull the function we want, 
+            -- and add it to the table
+            FuncTable[tonumber(v["IndexPosition"])] = reqTable[v["FunctionName"]]
+        end
+
+        -- if the current instruction is for a nested function, we add it to the Nests table
+        if v["Nest"] then
+            -- we get the table that has the function, 
+            local reqTable = require(v["ScriptPath"])
+
+           Nests[v["Nest"]][tonumber(v["IndexPosition"])] = reqTable[v["FunctionName"]]
+
+
+        end
+
     end
+
+    -- add the Nest tables to a non-numeic key in the FuncTable
+    -- this makes sure only the functions access the Nests tables
+    for k, v in pairs(Nests) do
+        FuncTable[k] = v
+    end
+
 
     -- pass that table of functions back when we're done
     return FuncTable
@@ -128,27 +151,21 @@ end
 --========================================================================================================================================================================================================
 --This runs the function table after it's been assembled
 --========================================================================================================================================================================================================
-function CallOrParse(FuncTableObject,passedTable)
+function CallOrParse(FuncTableObject,passedTable,funcTablePassed)
     
     --if the current FuncTableObject is a function, run it
     if type(FuncTableObject) == "function" then
-        passedTable = FuncTableObject(passedTable)
+        passedTable = FuncTableObject(passedTable,funcTablePassed)
     end
 
     --if the current FuncTableObject is a table, recurse and run
     if type(FuncTableObject) == "table" then
         
-        for k, v in pairs(FuncTableObject) do
+        for k, v in ipairs(FuncTableObject) do
+            
             -- here's where the recursion happens
-            -- tables inside of the func table happen when we need to modify a function
-            passedTable=CallOrParse(v,passedTable)
+            passedTable=CallOrParse(v,passedTable,funcTablePassed)
 
-            -- this statement is what's used to break out of the current table loop 
-            -- from inside of the table we're currently iterating through
-            if passedTable["BreakCheck"] then
-                passedTable["BreakCheck"] = nil
-                break
-            end
         end
 
     end
@@ -156,6 +173,25 @@ function CallOrParse(FuncTableObject,passedTable)
     return passedTable
 end
 
+
+
+
+
+
+
+
+-- --========================================================================================================================================================================================================
+-- --This Builds the program and runs it
+-- --it's here to see if I can invoke inside of a function
+-- --========================================================================================================================================================================================================
+-- function BuildAndRun(passedTable)
+
+--     local FuncTable = RequireBuilderFunc(passedTable.EventScript,passedTable)
+--     passedTable["EventScript"] = nil
+
+    
+--     CallOrParse(FuncTable,passedTable)
+-- end
 
 
 return {RequireBuilder=RequireBuilderFunc,

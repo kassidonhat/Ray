@@ -15,7 +15,7 @@ local util = require('openmw.util')
 --====================================================================================================================================
 -- Spawn Projectile Logic
 --====================================================================================================================================
-local function SpawnProjectile(passedTable)
+local function SpawnProjectile(passedTable,funcTablePassed)
 	--Here we make the projectile, add the script to it, and teleport it in front of the player
 	local projectileObjectMade = world.createObject(passedTable.ProjectileObjectID)
 
@@ -35,7 +35,7 @@ end
 -- Remove Projectile Logic
 --===============================================================================================================================================================================================================================================================================================================================================================
 
-local function RemoveProjectile(passedTable)
+local function RemoveProjectile(passedTable,funcTablePassed)
 
 	--protection, sometimes the hit detection script sends this event twice
 	if not passedTable.ProjectileObject then
@@ -51,7 +51,7 @@ local function RemoveProjectile(passedTable)
 	if not passedTable.ProjectileObject then
 
 		for i in pairs(passedTable) do
-			if string.find(tostring(passedTable[i]), "ProjectileScript.Lua") then
+			if string.find(tostring(passedTable[i]), "ScriptAddedToProjectile.Lua") then
 				passedTable.ProjectileObject:removeScript(passedTable[i])
 
 			end
@@ -68,7 +68,7 @@ end
 --====================================
 -- Move Projectile Logic
 --====================================
-local function MoveProjectile(passedTable)
+local function MoveProjectile(passedTable,funcTablePassed)
 
 	--This string is how the game recoginizes what to delete with the vfx.remove function
 	local SpellRemover = passedTable.ProjectileObject.id..'SpellRemover'	

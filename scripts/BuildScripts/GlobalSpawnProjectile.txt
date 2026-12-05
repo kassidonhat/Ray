@@ -1,0 +1,1 @@
+#IndexPosition:1#ScriptType:GlobalSpawnProjectile#ScriptPath:scripts.Require.GlobalProjectileFunctions#FunctionName:SpawnProjectile#
