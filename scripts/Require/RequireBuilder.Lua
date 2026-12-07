@@ -1,17 +1,6 @@
 local StringParseLib = require('scripts.Require.StringParseFunctions')
-local vfs = require('openmw.vfs')
 
 
-
-
-
-local function grabTableFromFile(stringPassed)
-    -- get the path to the file where the function is stored
-    local FunctionLoc = StringParseLib.GrabDataFromString(stringPassed,"ScriptPath:[.%w]+#","ScriptPath:","#")
-
-    -- we require the script at the path we just found and return    
-    return require(FunctionLoc)
-end
 
 
 
@@ -22,19 +11,21 @@ local function GrabNodeIDs(Passed)
     for k,v in pairs(Passed) do
         if v["Node"]then
              
-            -- local reqTable = grabTableFromFile(k)
+            -- grab the table that has the node function
             local reqTable = require(v["ScriptPath"])
 
-            -- pass the function the string "DependencyInjection"
-            -- the functions that have injectables will read this and return said injectables
+            -- pass the node function the string "Node"
+            -- node functions will read this and return said their NodeIDs
             local NodeID = reqTable[v["FunctionName"]]("Node")
 
-            -- store the injectable with it's name
+            -- store the NodeID as a key for an empty table
+            -- this table will be filled with the nested functions later
             NodeIDs[NodeID]={}
         end
 
     end
 
+    -- pass the nodes back
     return NodeIDs
 end
 
@@ -44,19 +35,21 @@ local function ParseStringIntoInstructionTable(PassedString)
     -- break up the data in the string into the data labels and data values
     local listOfDataStrips = StringParseLib.GrabListFromString(PassedString,"[^#]+","#")
 
+
     local instructionTable = {}
     for k,v in pairs(listOfDataStrips) do
         -- seperate the Labels and the data and place them in the table as key and value
         instructionTable[string.gsub(v,":[^:]+","")] = string.gsub(v,"[^:]+:","")
     end
 
+    -- pass the table back
     return instructionTable
 end
 
 
 
 --========================================================================================================================================================================================================
-
+-- Filter down to the current build script and parse its data
 --========================================================================================================================================================================================================
 local function filterPassedTableToUsedScriptType(scriptType,Passed)
     local AssemblyInstructions = {}
@@ -67,8 +60,7 @@ local function filterPassedTableToUsedScriptType(scriptType,Passed)
         if(string.find(k,"#"..scriptType.."#"))then 
 
             -- go to the file path and read each line to a string
-            -- for k2,v2 in vfs.lines(v) do
-            for k2,v2 in v:gmatch("[^\n]+") do
+            for k2 in v:gmatch("[^\n]+") do
         
                 -- send the string to get parsed into a table
                 AssemblyInstructions[k2] = ParseStringIntoInstructionTable(k2)
@@ -92,10 +84,11 @@ end
 --========================================================================================================================================================================================================
 function RequireBuilderFunc(scriptType,Passed)
 
+    -- filter down to just the build script and parse its data into a table
     local AssemblyInstructions = filterPassedTableToUsedScriptType(scriptType,Passed)
 
 
-
+    -- introduce the table where the functions will be stored and ran from
     local FuncTable = {}
 
     -- grab the node ids from the assembly instructions, this is for injectable functions
@@ -110,9 +103,6 @@ function RequireBuilderFunc(scriptType,Passed)
         
             -- we get the table that has the function, 
             local reqTable = require(v["ScriptPath"])
-
-            
-
 
             -- pull the function we want, 
             -- and add it to the table
