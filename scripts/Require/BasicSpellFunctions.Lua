@@ -13,9 +13,10 @@ local RequireBuilder = require('scripts.Require.RequireBuilder')
 --========================================================================================================================================================================================================
 local function SpellCastSkillGain(passedTable,funcTablePassed)
 
-    -- if passedTable.ContinueCheck ~= true then return passedTable end
-
+    -- check if we have a cost scale
     if(passedTable.Cost_SCALE == nil) then passedTable.Cost_SCALE = 1 end
+
+    -- add skill points, adjusted with cost scale of course
 	SkillProgression.skillUsed(passedTable.CustomEffectSchool, {useType = SkillProgression.SKILL_USE_TYPES.Spellcast_Success,scale=passedTable.Cost_SCALE })
     return passedTable  
 end
@@ -26,9 +27,8 @@ end
 --this sends a global event to spawn the projectile
 --========================================================================================================================================================================================================
 local function SendGlobalEventToSpawnProjectile(passedTable,funcTablePassed)
-    -- if passedTable.ContinueCheck == false then return passedTable end
 
-	passedTable["EventScript"] ='GlobalSpawnProjectile'
+    passedTable["EventScript"] ='GlobalSpawnProjectile'
     core.sendGlobalEvent('GlobalEventBulider',passedTable)
 
     return passedTable
@@ -43,12 +43,11 @@ end
 --========================================================================================================================================================================================================
 local function playParticleAnimation(passedTable,funcTablePassed)
 
-    -- if passedTable.ContinueCheck == false then return passedTable end
-
-
+    -- get spell effect
 	local SpellEffectForAnimation =  types.Actor.getSelectedSpell(self).effects[1]
-
 	local mgef = core.magic.effects.records[SpellEffectForAnimation.id]
+
+    -- Add vfx to actor
 	self:sendEvent('AddVfx', {
 	  model = types.Static.record(mgef.castStatic).model,
 	  options = {
@@ -68,7 +67,6 @@ end
 --========================================================================================================================================================================================================
 local function playSpellSound(passedTable,funcTablePassed)
 
-    -- if passedTable.ContinueCheck == false then return passedTable end
 
 	if passedTable['soundtimer'] == nil then passedTable['soundtimer'] = core.getSimulationTime() end
     local spell = types.Actor.getSelectedSpell(self)
@@ -92,11 +90,6 @@ local function playSpellSound(passedTable,funcTablePassed)
 	return passedTable
 end
 
--- local function ResetSoundTimer(passedData)
---     passedData['soundtimer'] = 0
--- 	return passedData
--- end
-
 
 
 
@@ -106,10 +99,17 @@ end
 --  This Handles the magicka cost for custom spells
 --========================================================================================================================================================================================================
 local function TakeMagickaFromPlayerLocal(passedTable,funcTablePassed)
+
+    -- check if there is a cost scale set, there might not always be one
+    -- seeing as I am planning on reusing some of these functions in other mods.
+    -- If not set, set it equal to one
 	local CostScalelocal = 1
     if passedTable.Cost_SCALE ~= nil then CostScalelocal = passedTable.Cost_SCALE end
+
+    -- add the sparemagicka bucket, if it hasn't been done yet
     if passedTable.sparemagicka == nil then passedTable.sparemagicka = 0 end
 
+    -- scale the spell cost before applying
     local magickaCost = (passedTable.cost or 1) * CostScalelocal
 
 
@@ -118,6 +118,7 @@ local function TakeMagickaFromPlayerLocal(passedTable,funcTablePassed)
         passedTable.sparemagicka = passedTable.sparemagicka + magickaCost
     end
         
+    -- if the cost is more then 1, round down, apply, and take the extra we rounded off and put it in the bucket
     if magickaCost >= 1 then
         -- Round the result for subtraction 
         local magickaCostInteger =math.floor(magickaCost)
@@ -133,6 +134,7 @@ local function TakeMagickaFromPlayerLocal(passedTable,funcTablePassed)
         passedTable.sparemagicka = passedTable.sparemagicka-1
     end
     
+    -- add magickaCost to the pass table
     passedTable.magickaCost = magickaCost
     return passedTable
 end
@@ -154,12 +156,18 @@ end
 
 local function getPlayerDirection(passedTable,funcTablePassed) 
 
-
+    -- grab camera direction
     local directionOfCamera = camera.viewportToWorldVector(util.vector2(0.5,0.5))
+
+    -- get just in front of player
     local StartingPositionAdjustmet = directionOfCamera*40
+
     local additionVector2 = directionOfCamera
+
+    -- adjust the position slightly
     local pos = self.position + StartingPositionAdjustmet +util.vector3(0,0,200)
 
+    -- add this info to the table and pass it back
     passedTable['ProjectilePostion'] = pos
     passedTable['DirectionPassed'] = additionVector2
     passedTable["CurrentplayerCell"] = self.cell.name
@@ -178,6 +186,7 @@ end
 
 local function checkMagickaFunc(passedTable,funcTablePassed)
 
+    -- node logic, for the build scripts
     if passedTable == "Node" then return "checkMagickaFuncNode" end
 
     -- Check magicka

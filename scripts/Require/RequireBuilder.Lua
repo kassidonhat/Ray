@@ -67,7 +67,8 @@ local function filterPassedTableToUsedScriptType(scriptType,Passed)
         if(string.find(k,"#"..scriptType.."#"))then 
 
             -- go to the file path and read each line to a string
-            for k2,v2 in vfs.lines(v) do
+            -- for k2,v2 in vfs.lines(v) do
+            for k2,v2 in v:gmatch("[^\n]+") do
         
                 -- send the string to get parsed into a table
                 AssemblyInstructions[k2] = ParseStringIntoInstructionTable(k2)
@@ -161,6 +162,8 @@ function CallOrParse(FuncTableObject,passedTable,funcTablePassed)
     --if the current FuncTableObject is a table, recurse and run
     if type(FuncTableObject) == "table" then
         
+        -- we use ipairs so we don't grab the NestTables
+        -- we only want what's in the numeric keys
         for k, v in ipairs(FuncTableObject) do
             
             -- here's where the recursion happens
@@ -177,21 +180,6 @@ end
 
 
 
-
-
-
--- --========================================================================================================================================================================================================
--- --This Builds the program and runs it
--- --it's here to see if I can invoke inside of a function
--- --========================================================================================================================================================================================================
--- function BuildAndRun(passedTable)
-
---     local FuncTable = RequireBuilderFunc(passedTable.EventScript,passedTable)
---     passedTable["EventScript"] = nil
-
-    
---     CallOrParse(FuncTable,passedTable)
--- end
 
 
 return {RequireBuilder=RequireBuilderFunc,

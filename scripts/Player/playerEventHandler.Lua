@@ -24,6 +24,7 @@ local function PlayerEventBulider(passedTable)
 
     
     RequireBuilder.CallOrParse(FuncTable,passedTable,FuncTable)
+	
 
 
 end

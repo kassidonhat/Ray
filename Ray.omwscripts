@@ -5,6 +5,7 @@ LOAD: scripts/Load/RayLoadScript.Lua
 GLOBAL: scripts/Global/globalEventHandler.Lua
 GLOBAL: scripts/Global/Hit/ImpactLogic.Lua
 GLOBAL: scripts/Global/Hit/GlobalTargetHandlingScript.Lua
+GLOBAL: scripts/BuildScripts/BuildScripts.Lua
 
 # Menu
 PLAYER: scripts/Menu/RaySettingsMenu.Lua

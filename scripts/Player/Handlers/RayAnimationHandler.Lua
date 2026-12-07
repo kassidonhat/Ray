@@ -45,9 +45,7 @@ end)
 
 
 I.AnimationController.addTextKeyHandler('raycastloop', function(groupname, key)
-	if key == 'start' then
-		print('start')
-	end
+
 
 	if key == 'stop' then
 		I.AnimationController.playBlendedAnimation('raycastloop', { startkey = 'start', stopkey = 'stop' ,

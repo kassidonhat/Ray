@@ -8,12 +8,28 @@ local PlayerLogic = require('scripts.Require.CustomEffectFunctions')
 local I = require('openmw.interfaces')
 local core = require('openmw.core')
 local SpellParseFuncLocal = require('scripts.Require.RaySpecificFunctions').RaySpellParse
+local async = require('openmw.async')
 
 
 
+--========================================================================================================================================================================================================
+-- this chunk handles part of the spell cast refund
+-- we have to do this because some mods mess with the cost of spells
+-- so we can't rely on the 
+--========================================================================================================================================================================================================
+local PlayerMagickaHolder = types.Actor.stats.dynamic.magicka(self).current
+local PlayerMagickaHolderUpdateSwitch = false
 
+local function PlayerMagickaHolderUpdateSwitchFlip()
+	PlayerMagickaHolderUpdateSwitch = true
+end
 
-
+input.registerActionHandler('Use', async:callback(function()
+	if PlayerMagickaHolderUpdateSwitch == true then
+		PlayerMagickaHolder = types.Actor.stats.dynamic.magicka(self).current
+		PlayerMagickaHolderUpdateSwitch = false
+	end
+end))
 
 
 
@@ -23,6 +39,7 @@ local SpellParseFuncLocal = require('scripts.Require.RaySpecificFunctions').RayS
 --========================================================================================================================================================================================================
 
 I.AnimationController.addTextKeyHandler('spellcast', function(groupname, key)
+
 
 	-- this is needed to make the player is pressing the key and not releasing it,
 	-- otherwise the animation will play when the player releases the key
@@ -44,7 +61,10 @@ I.AnimationController.addTextKeyHandler('spellcast', function(groupname, key)
         anim.cancel(self, 'spellcast')
 
 		-- refund magicka cost for the spell, we'll handle it later
-        types.Actor.stats.dynamic.magicka(self).current = types.Actor.stats.dynamic.magicka(self).current + types.Actor.getSelectedSpell(self).cost
+
+        -- types.Actor.stats.dynamic.magicka(self).current = types.Actor.stats.dynamic.magicka(self).current + types.Actor.getSelectedSpell(self).cost
+        types.Actor.stats.dynamic.magicka(self).current = PlayerMagickaHolder
+		PlayerMagickaHolderUpdateSwitchFlip()
 
 		-- plays the raycast animation
         I.AnimationController.playBlendedAnimation('raycast', { startkey = 'start', stopkey = 'stop' ,

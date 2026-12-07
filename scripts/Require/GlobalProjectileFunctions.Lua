@@ -10,19 +10,38 @@ local util = require('openmw.util')
 
 
 
+--========================================
+-- this function that fires the event to the program again
+-- it had to be restated so that it could be accessed here 
+-- (the other place it was made had non-global modules)
+--========================================
+local function GlobalProjectileEventFire(passedTable,funcTablePassed)
+	
+
+    passedTable["EventScript"] = 'ProjectileObject'
+    passedTable["ProjectileObject"]:sendEvent('ObjectEventBulider', passedTable)
+end
+
 
 
 --====================================================================================================================================
 -- Spawn Projectile Logic
 --====================================================================================================================================
+
 local function SpawnProjectile(passedTable,funcTablePassed)
 	--Here we make the projectile, add the script to it, and teleport it in front of the player
+	
+
 	local projectileObjectMade = world.createObject(passedTable.ProjectileObjectID)
 
+	-- passedTable["EventScript"] = 'ProjectileObject'
 	projectileObjectMade:addScript(passedTable.ScriptAddedToProjectile, passedTable)
 
 	projectileObjectMade:teleport(passedTable.CurrentplayerCell, passedTable.ProjectilePostion)
+	
+	passedTable["ProjectileObject"] = projectileObjectMade
 
+	return passedTable
 end
 
 
@@ -93,5 +112,6 @@ end
 return{
         MoveProjectile=MoveProjectile,
         SpawnProjectile=SpawnProjectile,
-        RemoveProjectile=RemoveProjectile
+        RemoveProjectile=RemoveProjectile,
+		GlobalProjectileEventFire=GlobalProjectileEventFire
 }
