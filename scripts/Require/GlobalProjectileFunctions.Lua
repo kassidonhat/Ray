@@ -67,15 +67,21 @@ local function RemoveProjectile(passedTable,funcTablePassed)
 	end
 	--deletes the object and script, if it exists
 	pcall(CanWeRemoveTheProjectile,passedTable.ProjectileObject)
-	if not passedTable.ProjectileObject then
 
-		for i in pairs(passedTable) do
-			if string.find(tostring(passedTable[i]), "ScriptAddedToProjectile.Lua") then
-				passedTable.ProjectileObject:removeScript(passedTable[i])
+
+	local function CanWeRemoveTheScript(passedTableTest)
+		
+	
+		for i in pairs(passedTableTest) do
+			if string.find(tostring(passedTableTest[i]), "ObjectLogicScript.Lua") then
+				passedTableTest.ProjectileObject:removeScript(passedTableTest[i])
 
 			end
 		end
 	end
+
+	pcall(CanWeRemoveTheScript,passedTable)
+
 
 end
 

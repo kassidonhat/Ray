@@ -60,15 +60,23 @@ end
 
 
 --=============================================================================================================================================
--- Sets a timer to delete the projectile when it's been around long enough
+-- Sets delete the projectile when it's been around long enough
 --=============================================================================================================================================
 local function ProjectileLifeTimeHandler(PassedTable,funcTablePassed)
 
-    local RemoveProjectileAsync = async:registerTimerCallback('RemovalFunction', RemovalFunction)
-    async:newSimulationTimer(PassedTable.maxTime, RemoveProjectileAsync, PassedTable)
+    if PassedTable == "Node" then return "ProjectileLifeTimeHandlerNode" end
+
+    -- local RemoveProjectileAsync = async:registerTimerCallback('RemovalFunction', RemovalFunction)
+    -- async:newSimulationTimer(PassedTable.maxTime, RemoveProjectileAsync, PassedTable)
+    ProjectileTimer(PassedTable,funcTablePassed)
+
+    if PassedTable['ProjectileTimer'] > PassedTable["maxTime"] then
+
+        RequireBuilder.CallOrParse(funcTablePassed["ProjectileLifeTimeHandlerNode"],PassedTable,funcTablePassed)
+    
+    end
+
     return PassedTable
-
-
 end
 
 
@@ -240,7 +248,8 @@ return {MoveProjectileForwardFunction =MoveProjectileForwardFunction,
         AreaHitDetectFunction = AreaHitDetectFunction,
         ProjectileLifeTimeHandler = ProjectileLifeTimeHandler,
         RemovalFunction = RemovalFunction,
-        ProjectileLoopingFunc = ProjectileLoopingFunc
+        ProjectileLoopingFunc = ProjectileLoopingFunc,
+        ProjectileTimer = ProjectileTimer
     }
 
 

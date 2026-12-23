@@ -18,7 +18,7 @@ local function SpellCastSkillGain(passedTable,funcTablePassed)
 
     -- add skill points, adjusted with cost scale of course
 	SkillProgression.skillUsed(passedTable.CustomEffectSchool, {useType = SkillProgression.SKILL_USE_TYPES.Spellcast_Success,scale=passedTable.Cost_SCALE })
-    return passedTable  
+    return passedTable
 end
 
 
@@ -117,7 +117,7 @@ local function TakeMagickaFromPlayerLocal(passedTable,funcTablePassed)
     if magickaCost < 1 then
         passedTable.sparemagicka = passedTable.sparemagicka + magickaCost
     end
-        
+    
     -- if the cost is more then 1, round down, apply, and take the extra we rounded off and put it in the bucket
     if magickaCost >= 1 then
         -- Round the result for subtraction 
@@ -196,7 +196,6 @@ local function checkMagickaFunc(passedTable,funcTablePassed)
         RequireBuilder.CallOrParse(funcTablePassed["checkMagickaFuncNode"],passedTable,funcTablePassed)
     end
 
-    
 end
 
 

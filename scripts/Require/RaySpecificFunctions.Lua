@@ -155,7 +155,7 @@ local function RaySpellParse(passedTable,funcTablePassed)
 
             -- spell info 
             passedTable["CasterObject"] = self
-            passedTable["maxTime"] = 30
+            passedTable["maxTime"] = 4
             passedTable["SpellID"] = SpellID
             passedTable["SpellCost"] = SpellVar.cost
             passedTable["ScriptAddedToProjectile"] = "scripts/Object/ObjectLogicScript.Lua"

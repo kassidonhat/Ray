@@ -27,9 +27,13 @@ BuildScripts:set("GlobalMoveProjectile",
 )
 
 
+
+
 BuildScripts:set("GlobalRemoveProjectile",
 "#IndexPosition:1#ScriptType:GlobalRemoveProjectile#ScriptPath:scripts.Require.GlobalProjectileFunctions#FunctionName:RemoveProjectile#"
 )
+
+
 
 
 BuildScripts:set("GlobalSpawnProjectile",
@@ -37,11 +41,14 @@ BuildScripts:set("GlobalSpawnProjectile",
 "#IndexPosition:2#ScriptType:GlobalSpawnProjectile#ScriptPath:scripts.Require.GlobalProjectileFunctions#FunctionName:GlobalProjectileEventFire#"
 )
 
+
+
 BuildScripts:set("ProjectileObject",
-"#IndexPosition:1#ScriptType:ProjectileObject#ScriptPath:scripts.Require.BasicProjectileFunctions#FunctionName:ProjectileLifeTimeHandler#".."\n"..
+"#IndexPosition:1#ScriptType:ProjectileObject#ScriptPath:scripts.Require.BasicProjectileFunctions#FunctionName:ProjectileLifeTimeHandler#Node:Node#".."\n"..
 "#IndexPosition:2#ScriptType:ProjectileObject#ScriptPath:scripts.Require.BasicProjectileFunctions#FunctionName:MoveProjectileForwardFunction#".."\n"..
 "#IndexPosition:3#ScriptType:ProjectileObject#ScriptPath:scripts.Require.BasicProjectileFunctions#FunctionName:hitDetectFunction#Node:Node#".."\n"..
 "#IndexPosition:4#ScriptType:ProjectileObject#ScriptPath:scripts.Require.BasicProjectileFunctions#FunctionName:ProjectileLoopingFunc#".."\n"..
 "#IndexPosition:1#ScriptType:ProjectileObject#ScriptPath:scripts.Require.BasicProjectileFunctions#FunctionName:AreaHitDetectFunction#Node:Node#Nest:hitDetectFunctionNode#".."\n"..
-"#IndexPosition:1#ScriptType:ProjectileObject#ScriptPath:scripts.Require.BasicProjectileFunctions#FunctionName:RemovalFunction#Nest:AreaHitDetectFunctionNode#"
+"#IndexPosition:1#ScriptType:ProjectileObject#ScriptPath:scripts.Require.BasicProjectileFunctions#FunctionName:RemovalFunction#Nest:AreaHitDetectFunctionNode#".."\n"..
+"#IndexPosition:1#ScriptType:ProjectileObject#ScriptPath:scripts.Require.BasicProjectileFunctions#FunctionName:RemovalFunction#Nest:ProjectileLifeTimeHandlerNode#"
 )
