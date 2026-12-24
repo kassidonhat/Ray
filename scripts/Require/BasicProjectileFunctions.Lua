@@ -66,8 +66,6 @@ local function ProjectileLifeTimeHandler(PassedTable,funcTablePassed)
 
     if PassedTable == "Node" then return "ProjectileLifeTimeHandlerNode" end
 
-    -- local RemoveProjectileAsync = async:registerTimerCallback('RemovalFunction', RemovalFunction)
-    -- async:newSimulationTimer(PassedTable.maxTime, RemoveProjectileAsync, PassedTable)
     ProjectileTimer(PassedTable,funcTablePassed)
 
     if PassedTable['ProjectileTimer'] > PassedTable["maxTime"] then
@@ -234,7 +232,7 @@ local function ProjectileLoopingFunc(PassedTable,funcTablePassed)
 
     
     PassedTable["EventScript"] = 'ProjectileObject'
-    PassedTable["ProjectileObject"]:sendEvent('ObjectEventBulider', PassedTable)
+    PassedTable["ProjectileObject"]:sendEvent('ObjectEventBuilder', PassedTable)
 
     return PassedTable
 end

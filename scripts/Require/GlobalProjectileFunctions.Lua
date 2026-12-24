@@ -19,7 +19,7 @@ local function GlobalProjectileEventFire(passedTable,funcTablePassed)
 	
 
     passedTable["EventScript"] = 'ProjectileObject'
-    passedTable["ProjectileObject"]:sendEvent('ObjectEventBulider', passedTable)
+    passedTable["ProjectileObject"]:sendEvent('ObjectEventBuilder', passedTable)
 end
 
 
@@ -73,7 +73,7 @@ local function RemoveProjectile(passedTable,funcTablePassed)
 		
 	
 		for i in pairs(passedTableTest) do
-			if string.find(tostring(passedTableTest[i]), "ObjectLogicScript.Lua") then
+			if string.find(tostring(passedTableTest[i]), "ObjectEventBuilder.Lua") then
 				passedTableTest.ProjectileObject:removeScript(passedTableTest[i])
 
 			end

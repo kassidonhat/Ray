@@ -1,18 +1,21 @@
-# Load
-LOAD: scripts/Load/RayLoadScript.Lua
+
+# On Start Scripts
+LOAD: scripts/OnStart/Load/RayLoadScript.Lua
+GLOBAL: scripts/OnStart/Global/BuildScripts.Lua
+PLAYER: scripts/OnStart/Menu/RaySettingsMenu.Lua
+NPC: scripts/OnStart/Npc/AddSpellToNPC.Lua
+
+
+# EventBuilders
+GLOBAL: scripts/EventBuilders/globalEventHandler.Lua
+CUSTOM: scripts/EventBuilders/ObjectLogicScript.Lua
+PLAYER: scripts/EventBuilders/playerEventHandler.Lua
+
 
 # Globals
-GLOBAL: scripts/Global/globalEventHandler.Lua
 GLOBAL: scripts/Global/Hit/ImpactLogic.Lua
 GLOBAL: scripts/Global/Hit/GlobalTargetHandlingScript.Lua
-GLOBAL: scripts/BuildScripts/BuildScripts.Lua
 
-# Menu
-PLAYER: scripts/Menu/RaySettingsMenu.Lua
-
-
-# Script Added To Projectile
-CUSTOM: scripts/Object/ObjectLogicScript.Lua
 
 # Individual Magic Effects Scripts
 CUSTOM: scripts/MagicEffects/fireraydamage.Lua
@@ -23,28 +26,21 @@ CUSTOM: scripts/MagicEffects/damagehealthray.Lua
 CUSTOM: scripts/MagicEffects/absorbhealthray.Lua
 
 
-# NPC
-NPC: scripts/Npc/AddSpellToNPC.Lua
-NPC: scripts/Npc/SpellAbsorbtionTargetActorLogic.Lua
-NPC: scripts/Npc/ApplyDamageToTargetActorLogic.Lua
-NPC: scripts/Npc/ApplyHealingToTargetActorLogic.Lua
-
-
-
-CREATURE: scripts/Npc/SpellAbsorbtionTargetCreatureLogic.Lua
-CREATURE: scripts/Npc/ApplyDamageToTargetCreatureLogic.Lua
-CREATURE: scripts/Npc/ApplyHealingToTargetCreatureLogic.Lua
-
-
-
-#PLAYER scripts
-PLAYER: scripts/Player/playerEventHandler.Lua
-
-# PLAYER Handlers
-PLAYER: scripts/Player/Handlers/ApplyDamageToTargetPlayerLogic.Lua
+# Handlers
+PLAYER: scripts/Handlers/Player/ApplyDamageToTargetPlayerLogic.Lua
 PLAYER: scripts/Player/Handlers/ApplyHealingToTargetPlayerLogic.Lua
 
-PLAYER: scripts/Player/Handlers/RayAnimationHandler.Lua
-PLAYER: scripts/Player/Handlers/RaySpellCastingHandler.Lua
+PLAYER: scripts/Handlers/Player/RayAnimationHandler.Lua
+PLAYER: scripts/Handlers/Player/RaySpellCastingHandler.Lua
 
-PLAYER: scripts/Player/Handlers/SpellAbsorbtionTargetPlayerLogic.Lua
+PLAYER: scripts/Handlers/Player/SpellAbsorbtionTargetPlayerLogic.Lua
+
+CREATURE: scripts/Handlers/Creature/SpellAbsorbtionTargetCreatureLogic.Lua
+CREATURE: scripts/Handlers/Creature/ApplyDamageToTargetCreatureLogic.Lua
+CREATURE: scripts/Handlers/Creature/ApplyHealingToTargetCreatureLogic.Lua
+
+NPC: scripts/Handlers/Npc/SpellAbsorbtionTargetActorLogic.Lua
+NPC: scripts/Handlers/Npc/ApplyDamageToTargetActorLogic.Lua
+NPC: scripts/Handlers/Npc/ApplyHealingToTargetActorLogic.Lua
+
+

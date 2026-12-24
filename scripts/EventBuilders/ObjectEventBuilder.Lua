@@ -18,7 +18,7 @@ local RequireBuilder = require('scripts.Require.RequireBuilder')
 
 
 
-local function ObjectEventBulider(passedTable)
+local function ObjectEventBuilder(passedTable)
 
     local FuncTable = RequireBuilder.RequireBuilder(passedTable.EventScript,passedTable)
     passedTable["EventScript"] = nil
@@ -42,7 +42,7 @@ end
 return{
 	
     eventHandlers = {
-		ObjectEventBulider = ObjectEventBulider
+		ObjectEventBuilder = ObjectEventBuilder
     }
 	
 }

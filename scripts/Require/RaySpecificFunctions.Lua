@@ -158,7 +158,7 @@ local function RaySpellParse(passedTable,funcTablePassed)
             passedTable["maxTime"] = 4
             passedTable["SpellID"] = SpellID
             passedTable["SpellCost"] = SpellVar.cost
-            passedTable["ScriptAddedToProjectile"] = "scripts/Object/ObjectLogicScript.Lua"
+            passedTable["ScriptAddedToProjectile"] = "scripts/Object/ObjectEventBuilder.Lua"
 
             -- add the mod settings
             passedTable.AnimationReleaseT = AnimationReleaseT
