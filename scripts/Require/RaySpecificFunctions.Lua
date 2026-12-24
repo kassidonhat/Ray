@@ -151,14 +151,13 @@ local function RaySpellParse(passedTable,funcTablePassed)
 			passedTable["ParticleForVFX"] = core.magic.effects.records[effectsID].particle
             passedTable["ProjectileObjectID"] = 'emptymodelprojectile'
             passedTable["DamageObjectID"] = 'emptymodelprojectile'
-            
 
             -- spell info 
             passedTable["CasterObject"] = self
             passedTable["maxTime"] = 4
             passedTable["SpellID"] = SpellID
             passedTable["SpellCost"] = SpellVar.cost
-            passedTable["ScriptAddedToProjectile"] = "scripts/Object/ObjectEventBuilder.Lua"
+            passedTable["ScriptAddedToProjectile"] = "scripts/EventBuilders/ObjectEventBuilder.Lua"
 
             -- add the mod settings
             passedTable.AnimationReleaseT = AnimationReleaseT
@@ -171,6 +170,7 @@ local function RaySpellParse(passedTable,funcTablePassed)
             passedTable["#GlobalSpawnProjectile#"]=BuildScripts:get("GlobalSpawnProjectile")
             passedTable["#GlobalMoveProjectile#"]=BuildScripts:get("GlobalMoveProjectile")
             passedTable["#GlobalRemoveProjectile#"]=BuildScripts:get("GlobalRemoveProjectile")
+            passedTable["#GlobalImpactVFXScript#"]=BuildScripts:get("GlobalImpactVFXScript")
 
 
 			-- We only grab the first one even though technically you could have two different ray effects.

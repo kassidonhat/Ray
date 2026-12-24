@@ -17,7 +17,6 @@ local util = require('openmw.util')
 --========================================
 local function GlobalProjectileEventFire(passedTable,funcTablePassed)
 	
-
     passedTable["EventScript"] = 'ProjectileObject'
     passedTable["ProjectileObject"]:sendEvent('ObjectEventBuilder', passedTable)
 end
@@ -71,13 +70,8 @@ local function RemoveProjectile(passedTable,funcTablePassed)
 
 	local function CanWeRemoveTheScript(passedTableTest)
 		
-	
-		for i in pairs(passedTableTest) do
-			if string.find(tostring(passedTableTest[i]), "ObjectEventBuilder.Lua") then
-				passedTableTest.ProjectileObject:removeScript(passedTableTest[i])
+		passedTableTest.ProjectileObject:removeScript(passedTableTest.ScriptAddedToProjectile)
 
-			end
-		end
 	end
 
 	pcall(CanWeRemoveTheScript,passedTable)
@@ -115,9 +109,32 @@ end
 
 
 
+
+
+--====================================
+-- Spawns The Spell Area Vfx
+--====================================
+local function SpawnSpellArea(passedTable,funcTablePassed)
+	--This spawns the area effect, an explosion in the case of the fire ray spell
+
+	world.vfx.spawn(passedTable.AreaModel,passedTable.ImpactVFXPostion,{ useAmbientLight = true,
+																		scale =passedTable.SizeOfArea*2 ,
+																		particleTextureOverride = passedTable.ParticleForVFX})
+end
+
+
+
+
+
+
+
+
+
+
 return{
         MoveProjectile=MoveProjectile,
         SpawnProjectile=SpawnProjectile,
         RemoveProjectile=RemoveProjectile,
-		GlobalProjectileEventFire=GlobalProjectileEventFire
+		GlobalProjectileEventFire=GlobalProjectileEventFire,
+		SpawnSpellArea=SpawnSpellArea
 }

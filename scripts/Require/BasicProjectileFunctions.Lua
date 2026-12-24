@@ -185,7 +185,11 @@ local function AreaHitDetectFunction(PassedTable,funcTablePassed)
 
 	-- VFX and SFX
 	PassedTable["ImpactVFXPostion"] = PassedTable.ProjectilePostion + util.vector3(0, 0, -halfOfASideOfTheBoundingBox)
-	core.sendGlobalEvent('SpawnSpellArea', PassedTable)
+    PassedTable["EventScript"] = 'GlobalImpactVFXScript'
+    core.sendGlobalEvent('GlobalEventBulider',PassedTable)
+
+    -- core.sendGlobalEvent('SpawnSpellArea', PassedTable)
+
 	if PassedTable.AreaSoundLocal == nil then
 		PassedTable.AreaSoundLocal = 'destruction area'
 	end

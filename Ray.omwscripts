@@ -7,9 +7,9 @@ NPC: scripts/OnStart/Npc/AddSpellToNPC.Lua
 
 
 # EventBuilders
-GLOBAL: scripts/EventBuilders/globalEventHandler.Lua
-CUSTOM: scripts/EventBuilders/ObjectLogicScript.Lua
-PLAYER: scripts/EventBuilders/playerEventHandler.Lua
+GLOBAL: scripts/EventBuilders/globalEventBuilder.Lua
+CUSTOM: scripts/EventBuilders/ObjectEventBuilder.Lua
+PLAYER: scripts/EventBuilders/playerEventBuilder.Lua
 
 
 # Globals
@@ -28,7 +28,7 @@ CUSTOM: scripts/MagicEffects/absorbhealthray.Lua
 
 # Handlers
 PLAYER: scripts/Handlers/Player/ApplyDamageToTargetPlayerLogic.Lua
-PLAYER: scripts/Player/Handlers/ApplyHealingToTargetPlayerLogic.Lua
+PLAYER: scripts/Handlers/Player/ApplyHealingToTargetPlayerLogic.Lua
 
 PLAYER: scripts/Handlers/Player/RayAnimationHandler.Lua
 PLAYER: scripts/Handlers/Player/RaySpellCastingHandler.Lua

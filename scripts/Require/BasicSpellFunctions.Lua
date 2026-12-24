@@ -12,7 +12,6 @@ local RequireBuilder = require('scripts.Require.RequireBuilder')
 --this handles the skill gain for custom spells
 --========================================================================================================================================================================================================
 local function SpellCastSkillGain(passedTable,funcTablePassed)
-
     -- check if we have a cost scale
     if(passedTable.Cost_SCALE == nil) then passedTable.Cost_SCALE = 1 end
 
