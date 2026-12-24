@@ -6,6 +6,7 @@ local world = require('openmw.world')
 local core = require('openmw.core')
 local types = require('openmw.types')
 local util = require('openmw.util')
+local SpellCasting = require('openmw.interfaces').SpellCasting
 
 
 
@@ -115,11 +116,18 @@ end
 -- Spawns The Spell Area Vfx
 --====================================
 local function SpawnSpellArea(passedTable,funcTablePassed)
+
+
 	--This spawns the area effect, an explosion in the case of the fire ray spell
 
-	world.vfx.spawn(passedTable.AreaModel,passedTable.ImpactVFXPostion,{ useAmbientLight = true,
-																		scale =passedTable.SizeOfArea*2 ,
-																		particleTextureOverride = passedTable.ParticleForVFX})
+	local localSpellInfo = {
+		caster = passedTable['CasterObject'],
+		id =passedTable["SpellID"]
+	}
+	local SpellOptions = {position =passedTable.ImpactVFXPostion}
+	SpellCasting.explodeSpell(localSpellInfo, SpellOptions)
+
+
 end
 
 

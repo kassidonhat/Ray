@@ -123,19 +123,6 @@ local function hitDetectFunction(PassedTable,funcTablePassed)
     if PassedTable == "Node" then return "hitDetectFunctionNode" end
 
 
-    local function hitDetectAsync(targets)
-        if self:isValid() == false then return {} end
-        if PassedTable.HitDetectedSwitch then return PassedTable end
-        if targets.hit then
-            
-            PassedTable.HitDetectedSwitch = true
-            RequireBuilder.CallOrParse(funcTablePassed["hitDetectFunctionNode"],PassedTable,funcTablePassed)
-
-
-        end
-        return PassedTable
-    end
-
 
     -- These make sure we don't try to hit detect twice and accidently double hit someone
     -- aswell as not trying to hit detect after the projectile has been deleted
@@ -147,10 +134,25 @@ local function hitDetectFunction(PassedTable,funcTablePassed)
     -- which means it can hit anything and give a return.
     -- we have to do this if we wan't to incorporate area
     local adjustedRayPostition = PassedTable.ProjectilePostion+ util.vector3(0, 0, -100)
-    local rayC = nearby.asyncCastRenderingRay(async:callback(hitDetectAsync),
-        adjustedRayPostition,
-        adjustedRayPostition+(PassedTable.DirectionPassed*20),
-        {ignore = {self,PassedTable.CasterObject}})
+    local rayC = nearby.castRay(adjustedRayPostition, 
+                                adjustedRayPostition+(PassedTable.DirectionPassed*20), 
+                                {
+                                    ignore={self,PassedTable.CasterObject},
+                                    collisionType=nearby.COLLISION_TYPE.Default
+                                }
+                        )
+
+    if self:isValid() == false then return PassedTable end
+    if PassedTable.HitDetectedSwitch then return PassedTable end
+    if rayC.hit then
+        
+        PassedTable.HitDetectedSwitch = true
+        RequireBuilder.CallOrParse(funcTablePassed["hitDetectFunctionNode"],PassedTable,funcTablePassed)
+
+
+    end
+
+
     return PassedTable
 end
 
