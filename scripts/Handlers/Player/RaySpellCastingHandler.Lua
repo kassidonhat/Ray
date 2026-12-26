@@ -17,19 +17,19 @@ local async = require('openmw.async')
 -- we have to do this because some mods mess with the cost of spells
 -- so we can't rely on the given cost 
 --========================================================================================================================================================================================================
-local PlayerMagickaHolder = types.Actor.stats.dynamic.magicka(self).current
-local PlayerMagickaHolderUpdateSwitch = false
+-- local PlayerMagickaHolder = types.Actor.stats.dynamic.magicka(self).current
+-- local PlayerMagickaHolderUpdateSwitch = false
 
-local function PlayerMagickaHolderUpdateSwitchFlip()
-	PlayerMagickaHolderUpdateSwitch = true
-end
+-- local function PlayerMagickaHolderUpdateSwitchFlip()
+-- 	PlayerMagickaHolderUpdateSwitch = true
+-- end
 
-input.registerActionHandler('Use', async:callback(function()
-	if PlayerMagickaHolderUpdateSwitch == true then
-		PlayerMagickaHolder = types.Actor.stats.dynamic.magicka(self).current
-		PlayerMagickaHolderUpdateSwitch = false
-	end
-end))
+-- input.registerActionHandler('Use', async:callback(function()
+-- 	if PlayerMagickaHolderUpdateSwitch == true then
+-- 		PlayerMagickaHolder = types.Actor.stats.dynamic.magicka(self).current
+-- 		PlayerMagickaHolderUpdateSwitch = false
+-- 	end
+-- end))
 
 
 
@@ -62,11 +62,11 @@ I.AnimationController.addTextKeyHandler('spellcast', function(groupname, key)
 
 		-- refund magicka cost for the spell, we'll handle it later
 
-        -- types.Actor.stats.dynamic.magicka(self).current = types.Actor.stats.dynamic.magicka(self).current + types.Actor.getSelectedSpell(self).cost
-        types.Actor.stats.dynamic.magicka(self).current = PlayerMagickaHolder
-		PlayerMagickaHolderUpdateSwitchFlip()
+        types.Actor.stats.dynamic.magicka(self).current = types.Actor.stats.dynamic.magicka(self).current + types.Actor.getSelectedSpell(self).cost
+        -- types.Actor.stats.dynamic.magicka(self).current = PlayerMagickaHolder
+		-- PlayerMagickaHolderUpdateSwitchFlip()
 
-		-- plays the raycast animation
+		-- Starts the raycast animation
         I.AnimationController.playBlendedAnimation('raycast', { startkey = 'start', stopkey = 'stop' ,
 				priority = {
 					 [anim.BONE_GROUP.RightArm] = anim.PRIORITY.Weapon,
@@ -89,4 +89,3 @@ end)
 
 
 --[[]]
-

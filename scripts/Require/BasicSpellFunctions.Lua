@@ -112,6 +112,7 @@ local function TakeMagickaFromPlayerLocal(passedTable,funcTablePassed)
     local magickaCost = (passedTable.cost or 1) * CostScalelocal
 
 
+
     --if the cost is less then 1 put it in our spare magic bucket, we'll subtract it when we get 1 whole magicka
     if magickaCost < 1 then
         passedTable.sparemagicka = passedTable.sparemagicka + magickaCost
