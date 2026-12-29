@@ -19,12 +19,12 @@ end
 settings:subscribe(async:callback(updateSCALE_FACTOR))
 
 
-local function ApplyDamageHealth(CurrentSpellEffect,SpellPacket)
+local function ApplyDamageHealthRay(CurrentSpellEffect,SpellPacket)
 				SpellPacket.DamageThisFrame = CurrentSpellEffect.magnitudeThisFrame*SCALE_FACTOR
 				SpellPacket = GeneralMagicEffectsFunctions.GenMagicDamageAdjust(SpellPacket)
 				GeneralMagicEffectsFunctions.ApplyDamage(SpellPacket)
 			
 end
 
-GeneralMagicEffectsFunctions.InitializeMagicEffectsHandler('damagehealthray',ApplyDamageHealth)
+GeneralMagicEffectsFunctions.InitializeMagicEffectsHandler('damagehealthray',ApplyDamageHealthRay)
 
