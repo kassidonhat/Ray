@@ -1,46 +1,67 @@
 
 # On Start Scripts
-LOAD: scripts/OnStart/Load/RayLoadScript.Lua
-GLOBAL: scripts/OnStart/Global/BuildScripts.Lua
-PLAYER: scripts/OnStart/Menu/RaySettingsMenu.Lua
-NPC: scripts/OnStart/Npc/AddSpellToNPC.Lua
+LOAD: scripts/RayModSpecificScripts/OnStart/Load/RayLoadScript.Lua
+GLOBAL: scripts/RayModSpecificScripts/OnStart/Global/BuildScripts.Lua
+PLAYER: scripts/RayModSpecificScripts/OnStart/Menu/RaySettingsMenu.Lua
+NPC: scripts/RayModSpecificScripts/OnStart/Npc/AddSpellToNPC.Lua
+
 
 
 # EventBuilders
-GLOBAL: scripts/EventBuilders/globalEventBuilder.Lua
-CUSTOM: scripts/EventBuilders/ObjectEventBuilder.Lua
-PLAYER: scripts/EventBuilders/playerEventBuilder.Lua
+GLOBAL: scripts/TaoinsScriptingResources/EventBuilders/globalEventBuilder.Lua
+CUSTOM: scripts/TaoinsScriptingResources/EventBuilders/ObjectEventBuilder.Lua
+PLAYER: scripts/TaoinsScriptingResources/EventBuilders/playerEventBuilder.Lua
+
 
 
 # Globals
-GLOBAL: scripts/Global/Hit/ImpactLogic.Lua
-GLOBAL: scripts/Global/Hit/GlobalTargetHandlingScript.Lua
+GLOBAL: scripts/RayModSpecificScripts/Global/GlobalSettings.Lua
 
 
-# Individual Magic Effects Scripts
-CUSTOM: scripts/MagicEffects/fireraydamage.Lua
-CUSTOM: scripts/MagicEffects/frostraydamage.Lua
-CUSTOM: scripts/MagicEffects/shockraydamage.Lua
-CUSTOM: scripts/MagicEffects/poisonraydamage.Lua
-CUSTOM: scripts/MagicEffects/damagehealthray.Lua
-CUSTOM: scripts/MagicEffects/absorbhealthray.Lua
+
 
 
 # Handlers
-PLAYER: scripts/Handlers/Player/ApplyDamageToTargetPlayerLogic.Lua
-PLAYER: scripts/Handlers/Player/ApplyHealingToTargetPlayerLogic.Lua
-
-PLAYER: scripts/Handlers/Player/RayAnimationHandler.Lua
-PLAYER: scripts/Handlers/Player/RaySpellCastingHandler.Lua
-
-PLAYER: scripts/Handlers/Player/SpellAbsorbtionTargetPlayerLogic.Lua
-
-CREATURE: scripts/Handlers/Creature/SpellAbsorbtionTargetCreatureLogic.Lua
-CREATURE: scripts/Handlers/Creature/ApplyDamageToTargetCreatureLogic.Lua
-CREATURE: scripts/Handlers/Creature/ApplyHealingToTargetCreatureLogic.Lua
-
-NPC: scripts/Handlers/Npc/SpellAbsorbtionTargetActorLogic.Lua
-NPC: scripts/Handlers/Npc/ApplyDamageToTargetActorLogic.Lua
-NPC: scripts/Handlers/Npc/ApplyHealingToTargetActorLogic.Lua
+PLAYER: scripts/RayModSpecificScripts/Handlers/Player/SpellAbsorbtionTargetPlayerLogic.Lua
+PLAYER: scripts/RayModSpecificScripts/Handlers/Player/ApplyDamageToTargetPlayerLogic.Lua
+PLAYER: scripts/RayModSpecificScripts/Handlers/Player/ApplyHealingToTargetPlayerLogic.Lua
 
 
+PLAYER: scripts/RayModSpecificScripts/Handlers/Player/RayAnimationHandler.Lua
+PLAYER: scripts/RayModSpecificScripts/Handlers/Player/RaySpellCastingHandler.Lua
+
+
+CREATURE: scripts/RayModSpecificScripts/Handlers/Creature/SpellAbsorbtionTargetCreatureLogic.Lua
+CREATURE: scripts/RayModSpecificScripts/Handlers/Creature/ApplyDamageToTargetCreatureLogic.Lua
+CREATURE: scripts/RayModSpecificScripts/Handlers/Creature/ApplyHealingToTargetCreatureLogic.Lua
+
+
+NPC: scripts/RayModSpecificScripts/Handlers/Npc/SpellAbsorbtionTargetActorLogic.Lua
+NPC: scripts/RayModSpecificScripts/Handlers/Npc/ApplyDamageToTargetActorLogic.Lua
+NPC: scripts/RayModSpecificScripts/Handlers/Npc/ApplyHealingToTargetActorLogic.Lua
+
+
+
+# Magic-Effects Handlers
+PLAYER: scripts/RayModSpecificScripts/MagicEffects/Player/absorbhealthray.Lua
+PLAYER: scripts/RayModSpecificScripts/MagicEffects/Player/damagehealthray.Lua
+PLAYER: scripts/RayModSpecificScripts/MagicEffects/Player/fireraydamage.Lua
+PLAYER: scripts/RayModSpecificScripts/MagicEffects/Player/frostraydamage.Lua
+PLAYER: scripts/RayModSpecificScripts/MagicEffects/Player/poisonraydamage.Lua
+PLAYER: scripts/RayModSpecificScripts/MagicEffects/Player/shockraydamage.Lua
+
+
+CREATURE: scripts/RayModSpecificScripts/MagicEffects/Creature/absorbhealthray.Lua
+CREATURE: scripts/RayModSpecificScripts/MagicEffects/Creature/damagehealthray.Lua
+CREATURE: scripts/RayModSpecificScripts/MagicEffects/Creature/fireraydamage.Lua
+CREATURE: scripts/RayModSpecificScripts/MagicEffects/Creature/frostraydamage.Lua
+CREATURE: scripts/RayModSpecificScripts/MagicEffects/Creature/poisonraydamage.Lua
+CREATURE: scripts/RayModSpecificScripts/MagicEffects/Creature/shockraydamage.Lua
+
+
+NPC: scripts/RayModSpecificScripts/MagicEffects/Npc/absorbhealthray.Lua
+NPC: scripts/RayModSpecificScripts/MagicEffects/Npc/damagehealthray.Lua
+NPC: scripts/RayModSpecificScripts/MagicEffects/Npc/fireraydamage.Lua
+NPC: scripts/RayModSpecificScripts/MagicEffects/Npc/frostraydamage.Lua
+NPC: scripts/RayModSpecificScripts/MagicEffects/Npc/poisonraydamage.Lua
+NPC: scripts/RayModSpecificScripts/MagicEffects/Npc/shockraydamage.Lua
