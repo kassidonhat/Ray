@@ -7,16 +7,8 @@ NPC: scripts/RayModSpecificScripts/OnStart/Npc/AddSpellToNPC.Lua
 
 
 
-# EventBuilders
-GLOBAL: scripts/TaoinsScriptingResources/EventBuilders/globalEventBuilder.Lua
-CUSTOM: scripts/TaoinsScriptingResources/EventBuilders/ObjectEventBuilder.Lua
-PLAYER: scripts/TaoinsScriptingResources/EventBuilders/playerEventBuilder.Lua
-
-
-
 # Globals
 GLOBAL: scripts/RayModSpecificScripts/Global/GlobalSettings.Lua
-
 
 
 
