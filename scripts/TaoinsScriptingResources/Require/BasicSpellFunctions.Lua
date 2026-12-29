@@ -62,23 +62,6 @@ local function SpellParseInit(CustomEffectsTablePassed,AdditionalSpellInfoPassed
                     passedTable[key] = value
                 end
 
-                -- passedTable["maxTime"] = 4
-                -- passedTable["ScriptAddedToProjectile"] = "scripts/TaoinsScriptingResources/EventBuilders/ObjectEventBuilder.Lua"
-
-                -- add the mod settings
-                -- passedTable.AnimationReleaseT = AnimationReleaseT
-                -- passedTable.Cost_SCALE = Cost_SCALE
-                -- passedTable.FIRE_RATE = FIRE_RATE
-
-                -- Build Scripts  
-                -- passedTable["#PlayerLogic#"]=BuildScripts:get("RayPlayerLogic")
-                -- passedTable["#ProjectileObject#"]=BuildScripts:get("ProjectileObject")
-                -- passedTable["#GlobalSpawnProjectile#"]=BuildScripts:get("GlobalSpawnProjectile")
-                -- passedTable["#GlobalMoveProjectile#"]=BuildScripts:get("GlobalMoveProjectile")
-                -- passedTable["#GlobalRemoveProjectile#"]=BuildScripts:get("GlobalRemoveProjectile")
-                -- passedTable["#GlobalImpactVFXScript#"]=BuildScripts:get("GlobalImpactVFXScript")
-
-
                 -- We only grab the first one even though technically you could have two different ray effects.
                 FirstPassCheck = 1
 

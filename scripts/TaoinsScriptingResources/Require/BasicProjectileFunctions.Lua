@@ -66,7 +66,7 @@ local function ProjectileLifeTimeHandler(PassedTable,funcTablePassed)
 
     if PassedTable == "Node" then return "ProjectileLifeTimeHandlerNode" end
 
-    ProjectileTimer(PassedTable,funcTablePassed)
+    PassedTable = ProjectileTimer(PassedTable,funcTablePassed)
 
     if PassedTable['ProjectileTimer'] > PassedTable["maxTime"] then
 
@@ -96,7 +96,7 @@ local function MoveProjectileForwardFunction(PassedTable,funcTablePassed)
     -- as much as adding this function here goes against the structure philosophy a bit,
     -- I can't imagine a scenerio where I'm adding this function without using a timer
     -- (without the timer the vfx and projectile don't match up) 
-    ProjectileTimer(PassedTable,funcTablePassed)
+    PassedTable = ProjectileTimer(PassedTable,funcTablePassed)
     
 
     --send the event to move the projectile forward, also sends the info to spawn the vfx
@@ -181,8 +181,6 @@ local function AreaHitDetectFunction(PassedTable,funcTablePassed)
 
 	-- Define bounding box
 	local halfOfASideOfTheBoundingBox = PassedTable.SizeOfArea*(1/3.28084)*70
-	-- local ProjectileminPos = PassedTable.ProjectilePostion + util.vector3(-halfOfASideOfTheBoundingBox, -halfOfASideOfTheBoundingBox, -halfOfASideOfTheBoundingBox)
-	-- local ProjectilemaxPos = PassedTable.ProjectilePostion + util.vector3(halfOfASideOfTheBoundingBox, halfOfASideOfTheBoundingBox, halfOfASideOfTheBoundingBox)
 
 
 	-- VFX and SFX
@@ -190,33 +188,7 @@ local function AreaHitDetectFunction(PassedTable,funcTablePassed)
     PassedTable["EventScript"] = 'GlobalImpactVFXScript'
     core.sendGlobalEvent('GlobalEventBulider',PassedTable)
 
-    -- core.sendGlobalEvent('SpawnSpellArea', PassedTable)
 
-	-- if PassedTable.AreaSoundLocal == nil then
-	-- 	PassedTable.AreaSoundLocal = 'destruction area'
-	-- end
-	-- core.sound.playSound3d(PassedTable.AreaSoundLocal, self)
-
---[[
-	-- Get everyone in said bounding box
-	local ActorsNearby = nearby.actors
-	for i,k in ipairs(ActorsNearby) do
-		local actorBox = k:getBoundingBox()
-		local actorBoxCenter = actorBox.center
-		local actorminPos = actorBoxCenter + util.vector3(-actorBox.halfSize.x, -actorBox.halfSize.y, -actorBox.halfSize.z)
-		local actormaxPos = actorBoxCenter + util.vector3(actorBox.halfSize.x, actorBox.halfSize.y, actorBox.halfSize.z)
-
-
-		if actormaxPos.x >= ProjectileminPos.x and actorminPos.x <= ProjectilemaxPos.x and
-		   actormaxPos.y >= ProjectileminPos.y and actorminPos.y <= ProjectilemaxPos.y and
-		   actormaxPos.z >= ProjectileminPos.z and actorminPos.z <= ProjectilemaxPos.z and k ~= PassedTable.CasterObject then
-
-			--For each actor found in the area, fire the hit target event in the global script
-			PassedTable["Target"] = k
-			core.sendGlobalEvent('HitTargetWithSpell', PassedTable)
-		end
-	end
-]]
 	
     -- fire the node, this is where projectile removal is commonly inserted
     RequireBuilder.CallOrParse(funcTablePassed["AreaHitDetectFunctionNode"],PassedTable,funcTablePassed)
